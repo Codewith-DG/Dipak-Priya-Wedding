@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Shubh Vivaah — Dipak &amp; Priya Wedding Invitation</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="shortcut icon" href="favicon.png" type="image/x-icon" data-field="favicon">
+  <!-- Google Fonts: Playfair Display, Montserrat & Noto Devanagari -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+</head>
+<body class="antialiased selection:bg-[#6e1f2f] selection:text-[#f3e0b5]">
+
+  <!-- ================= AMBIENT PETALS, CONFETTI & DIVINE SPARKLES CANVAS ================= -->
+  <canvas id="petal-canvas" class="fixed inset-0 pointer-events-none z-40"></canvas>
+
+  <!-- ================= 1. OPENING 3D WINE-VELVET BOOK WITH GANPATI BAPPA ================= -->
+  <div id="book-overlay" role="button" tabindex="0" aria-label="Tap the wedding invitation book to open">
+    <!-- Sacred Ganpati Bappa Header Invocation at the Start -->
+    <div class="relative z-10 text-center mb-4 px-4 pointer-events-none">
+      <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-[#6e1f2f]/10 border border-[#cfa855]/50 backdrop-blur-xs mb-1.5">
+        <span class="text-[#b88b32] text-xs">ॐ</span>
+        <span data-i18n="ganpatiMantraTop" class="font-serif-display text-[12px] font-semibold tracking-[0.12em] text-[#5e1927]">
+          ॥ श्री गणेशाय नमः ॥
+        </span>
+        <span class="text-[#b88b32] text-xs">ॐ</span>
+      </div>
+      <p data-i18n="ganpatiShloka" class="font-sans-clean text-[9.5px] font-medium tracking-[0.14em] text-[#6e1f2f]/90 uppercase">
+        वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ । निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥
+      </p>
+    </div>
+
+    <!-- Decorative Corner Roses -->
+    <svg class="absolute -top-8 -left-8 w-44 h-44 opacity-85 pointer-events-none" viewBox="0 0 200 200">
+      <defs>
+        <radialGradient id="roseGrad1" cx="40%" cy="40%" r="60%">
+          <stop offset="0%" stop-color="#f9d8d2"/>
+          <stop offset="55%" stop-color="#df9a94"/>
+          <stop offset="100%" stop-color="#a85658"/>
+        </radialGradient>
+        <radialGradient id="roseGrad2" cx="40%" cy="40%" r="60%">
+          <stop offset="0%" stop-color="#fff8f5"/>
+          <stop offset="70%" stop-color="#edd0c9"/>
+          <stop offset="100%" stop-color="#c4948d"/>
+        </radialGradient>
+        <radialGradient id="divineHalo" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ffe7a3" stop-opacity="0.95"/>
+          <stop offset="55%" stop-color="#cfa855" stop-opacity="0.35"/>
+          <stop offset="100%" stop-color="#cfa855" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <ellipse cx="45" cy="95" rx="26" ry="12" transform="rotate(-35 45 95)" fill="#8fa382" opacity="0.7"/>
+      <ellipse cx="95" cy="40" rx="24" ry="11" transform="rotate(25 95 40)" fill="#7d9470" opacity="0.7"/>
+      <circle cx="52" cy="52" r="36" fill="url(#roseGrad1)"/>
+      <path d="M35,52 C35,38 68,38 68,52 C68,66 38,66 38,52" fill="none" stroke="#fff3f0" stroke-width="2.5" opacity="0.75"/>
+      <circle cx="96" cy="75" r="24" fill="url(#roseGrad2)"/>
+      <circle cx="40" cy="102" r="22" fill="url(#roseGrad2)"/>
+    </svg>
+
+    <svg class="absolute -bottom-10 -right-10 w-48 h-48 opacity-85 pointer-events-none rotate-180" viewBox="0 0 200 200">
+      <ellipse cx="45" cy="95" rx="26" ry="12" transform="rotate(-35 45 95)" fill="#8fa382" opacity="0.7"/>
+      <circle cx="55" cy="55" r="38" fill="url(#roseGrad1)"/>
+      <circle cx="98" cy="78" r="24" fill="url(#roseGrad2)"/>
+    </svg>
+
+    <!-- 3D Book with Interactive Tilt & Ornate 3D Ganpati Bappa Relief -->
+    <div class="book-stage" id="book-trigger">
+      <div class="book-3d" id="book-3d">
+        <div class="book-cover">
+          <!-- Outer & Inner Champagne Gold Borders -->
+          <div class="absolute inset-3 border border-[#cfa855]/75 rounded-r-xl rounded-l-sm pointer-events-none"></div>
+          <div class="absolute inset-[17px] border border-[#cfa855]/40 rounded-r-lg rounded-l-sm pointer-events-none"></div>
+
+          <!-- Corner Filigree Ornaments -->
+          <svg class="absolute top-4 left-5 w-7 h-7 text-[#e6c475]" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2">
+            <path d="M2 14V2h12M2 2l9 9M6 2v6H2"/>
+          </svg>
+          <svg class="absolute top-4 right-4 w-7 h-7 text-[#e6c475] rotate-90" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2">
+            <path d="M2 14V2h12M2 2l9 9M6 2v6H2"/>
+          </svg>
+          <svg class="absolute bottom-4 left-5 w-7 h-7 text-[#e6c475] -rotate-90" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2">
+            <path d="M2 14V2h12M2 2l9 9M6 2v6H2"/>
+          </svg>
+          <svg class="absolute bottom-4 right-4 w-7 h-7 text-[#e6c475] rotate-180" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2">
+            <path d="M2 14V2h12M2 2l9 9M6 2v6H2"/>
+          </svg>
+
+          <!-- Miniature Blush Roses on Book Cover -->
+          <svg class="absolute -top-2 -left-1 w-16 h-16 pointer-events-none" viewBox="0 0 80 80">
+            <circle cx="24" cy="24" r="15" fill="url(#roseGrad1)"/>
+            <circle cx="40" cy="18" r="10" fill="url(#roseGrad2)"/>
+            <circle cx="18" cy="40" r="9" fill="url(#roseGrad2)"/>
+          </svg>
+          <svg class="absolute -bottom-2 -right-1 w-20 h-20 pointer-events-none" viewBox="0 0 80 80">
+            <ellipse cx="36" cy="64" rx="10" ry="5" fill="#7d9470"/>
+            <circle cx="56" cy="56" r="16" fill="url(#roseGrad1)"/>
+            <circle cx="38" cy="60" r="11" fill="url(#roseGrad2)"/>
+            <circle cx="62" cy="38" r="10" fill="url(#roseGrad2)"/>
+          </svg>
+
+          <!-- 3D Rotating Halo & Detailed Ganpati Bappa Medallion -->
+          <div class="relative w-32 h-32 flex items-center justify-center mb-3 book-layer-3d">
+            <!-- Rotating Sacred Chakra Aura -->
+            <svg class="absolute inset-0 w-full h-full chakra-spin text-[#e6c475]/55" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1">
+              <circle cx="60" cy="60" r="54" stroke-dasharray="4 4"/>
+              <circle cx="60" cy="60" r="48"/>
+              <g stroke-width="1.2">
+                <line x1="60" y1="2" x2="60" y2="10"/>
+                <line x1="60" y1="110" x2="60" y2="118"/>
+                <line x1="2" y1="60" x2="10" y2="60"/>
+                <line x1="110" y1="60" x2="118" y2="60"/>
+                <line x1="19" y1="19" x2="25" y2="25"/>
+                <line x1="95" y1="95" x2="101" y2="101"/>
+                <line x1="101" y1="19" x2="95" y2="25"/>
+                <line x1="25" y1="95" x2="19" y2="101"/>
+              </g>
+            </svg>
+
+            <!-- Inner Gold Medallion with Rich Ganpati Bappa Illustration -->
+            <div class="w-24 h-24 rounded-full border-2 border-[#f3dca2] bg-gradient-to-b from-[#8b283c] to-[#460d18] flex items-center justify-center shadow-[0_0_28px_rgba(243,220,162,0.45)] relative overflow-hidden">
+              <svg class="w-16 h-16 text-[#f8e3ac]" viewBox="0 0 80 80" fill="none">
+                <circle cx="40" cy="40" r="34" fill="url(#divineHalo)" opacity="0.35"/>
+                <!-- Mukut (Crown) -->
+                <path d="M31 21 L40 9 L49 21 Z" fill="#f3c969" stroke="#fff3cf" stroke-width="1.2"/>
+                <path d="M29 24 H51" stroke="#fff3cf" stroke-width="1.8" stroke-linecap="round"/>
+                <circle cx="40" cy="16" r="1.8" fill="#6e1f2f"/>
+                <!-- Ears -->
+                <path d="M28 28 C16 24, 14 43, 27 44" fill="#d99b3c" fill-opacity="0.35" stroke="#f8e3ac" stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M52 28 C64 24, 66 43, 53 44" fill="#d99b3c" fill-opacity="0.35" stroke="#f8e3ac" stroke-width="1.6" stroke-linecap="round"/>
+                <!-- Forehead & Tilak -->
+                <path d="M28 28 C31 22, 49 22, 52 28" stroke="#f8e3ac" stroke-width="1.6"/>
+                <path d="M40 25 V31" stroke="#ff595e" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="40" cy="28" r="1" fill="#fff3cf"/>
+                <!-- Eyes -->
+                <circle cx="34" cy="32" r="1.4" fill="#fff3cf"/>
+                <circle cx="46" cy="32" r="1.4" fill="#fff3cf"/>
+                <!-- Curved Trunk (Vakratunda) -->
+                <path d="M37 35 C37 45, 35 54, 43 56 C48 57, 50 52, 46 49" stroke="#fff3cf" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M43 35 C43 42, 42 49, 45 51" stroke="#f3c969" stroke-width="1.4" stroke-linecap="round"/>
+                <!-- Tusks -->
+                <path d="M32 39 L29 43" stroke="#fff3cf" stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M48 39 L50 41" stroke="#fff3cf" stroke-width="1.6" stroke-linecap="round"/>
+                <!-- Lotus Seat -->
+                <path d="M24 63 Q40 57 56 63 Q40 70 24 63 Z" fill="#f3c969" fill-opacity="0.4" stroke="#fff3cf" stroke-width="1.3"/>
+                <path d="M30 63 Q40 53 50 63" stroke="#fff3cf" stroke-width="1.2"/>
+              </svg>
+            </div>
+          </div>
+
+          <p data-i18n="ganpatiBlessingCover" class="font-sans-clean text-[8px] font-semibold tracking-[0.22em] text-[#f3c969] uppercase mb-1 book-layer-3d">
+            WITH BLESSINGS OF GANPATI BAPPA
+          </p>
+
+          <!-- Title on Book -->
+          <h1 data-i18n="bookTitle" class="font-serif-display italic text-[22px] tracking-[0.08em] text-[#f5dfb0] text-center drop-shadow book-layer-3d">
+            SHUBH VIVAAH
+          </h1>
+          <div class="w-16 h-[1px] bg-gradient-to-r from-transparent via-[#cfa855] to-transparent my-2"></div>
+          <p data-i18n="bookSubtitle" class="font-sans-clean text-[8px] tracking-[0.22em] text-[#e6cfa0]/95 uppercase text-center leading-relaxed book-layer-3d">
+            DIPAK &amp; PRIYA • A WEDDING INVITATION
+          </p>
+        </div>
+
+        <div class="book-pages"></div>
+        <div class="book-inside-glow flex-col gap-1">
+          <span class="font-serif-display text-xs text-[#9b7a42]">॥ श्री गणेशाय नमः ॥</span>
+          <span data-i18n="bookMonogram" class="font-serif-display italic text-xl text-[#6e1f2f]/80">D &amp; P</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tap Prompt -->
+    <div class="mt-8 flex flex-col items-center z-10 pointer-events-none">
+      <div class="w-11 h-11 rounded-full border border-[#6e1f2f]/40 flex items-center justify-center mb-2.5 tap-pulse bg-white/35 backdrop-blur-xs">
+        <div class="w-3.5 h-3.5 rounded-full bg-[#6e1f2f]"></div>
+      </div>
+      <p data-i18n="tapPrompt" class="font-sans-clean text-[11px] font-semibold tracking-[0.26em] text-[#5e1927] uppercase">
+        TAP THE BOOK TO OPEN
+      </p>
+    </div>
+  </div>
+
+  <!-- ================= MAIN SCROLLABLE INVITATION SHELL ================= -->
+  <main id="invite-main" class="invite-shell paper-bg opacity-0 transition-opacity duration-1000">
+
+    <!-- Fixed Ambient Top Corner Florals & Swaying Marigold Strings -->
+    <div class="fixed top-0 left-1/2 -translate-x-1/2 w-full max-w-[440px] pointer-events-none z-20 flex justify-between px-1">
+      <div class="relative w-32 h-36 parallax-floral" data-speed="28">
+        <svg class="absolute left-5 top-0 w-6 h-28 marigold-sway" viewBox="0 0 24 120">
+          <line x1="12" y1="0" x2="12" y2="105" stroke="#cfa855" stroke-width="1"/>
+          <circle cx="12" cy="24" r="6" fill="#f3a833"/>
+          <circle cx="12" cy="44" r="6.5" fill="#e88c23"/>
+          <circle cx="12" cy="64" r="6" fill="#f6bc48"/>
+          <circle cx="12" cy="84" r="5.5" fill="#e88c23"/>
+          <path d="M12 94 L16 106 L12 114 L8 106 Z" fill="#6e1f2f"/>
+        </svg>
+        <svg class="w-28 h-28 -ml-4 -mt-3" viewBox="0 0 120 120">
+          <ellipse cx="26" cy="65" rx="16" ry="7" transform="rotate(-30 26 65)" fill="#8fa382"/>
+          <ellipse cx="64" cy="24" rx="15" ry="6" transform="rotate(25 64 24)" fill="#7d9470"/>
+          <circle cx="32" cy="32" r="24" fill="url(#roseGrad1)"/>
+          <circle cx="58" cy="44" r="15" fill="url(#roseGrad2)"/>
+          <circle cx="24" cy="60" r="14" fill="url(#roseGrad2)"/>
+        </svg>
+      </div>
+
+      <div class="relative w-32 h-36 flex justify-end parallax-floral" data-speed="28">
+        <svg class="absolute right-8 top-0 w-6 h-32 marigold-sway-delay" viewBox="0 0 24 130">
+          <line x1="12" y1="0" x2="12" y2="115" stroke="#cfa855" stroke-width="1"/>
+          <circle cx="12" cy="22" r="6" fill="#f6bc48"/>
+          <circle cx="12" cy="42" r="6.5" fill="#e88c23"/>
+          <circle cx="12" cy="62" r="6" fill="#f3a833"/>
+          <circle cx="12" cy="82" r="6" fill="#e88c23"/>
+          <circle cx="12" cy="100" r="5" fill="#f6bc48"/>
+          <path d="M12 108 L15 119 L12 126 L9 119 Z" fill="#cfa855"/>
+        </svg>
+        <svg class="absolute right-3 top-0 w-6 h-24 marigold-sway" viewBox="0 0 24 100">
+          <line x1="12" y1="0" x2="12" y2="85" stroke="#cfa855" stroke-width="1"/>
+          <circle cx="12" cy="26" r="5.5" fill="#e88c23"/>
+          <circle cx="12" cy="46" r="6" fill="#f6bc48"/>
+          <circle cx="12" cy="66" r="5" fill="#e88c23"/>
+          <circle cx="12" cy="82" r="4" fill="#6e1f2f"/>
+        </svg>
+        <svg class="w-28 h-28 -mr-4 -mt-3 scale-x-[-1]" viewBox="0 0 120 120">
+          <ellipse cx="26" cy="65" rx="16" ry="7" transform="rotate(-30 26 65)" fill="#8fa382"/>
+          <circle cx="32" cy="32" r="24" fill="url(#roseGrad1)"/>
+          <circle cx="58" cy="44" r="15" fill="url(#roseGrad2)"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Fixed Bottom Corner Roses -->
+    <div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[440px] pointer-events-none z-20 flex justify-between parallax-floral-bottom">
+      <svg class="w-24 h-24 -ml-5 -mb-5" viewBox="0 0 120 120">
+        <ellipse cx="48" cy="88" rx="16" ry="7" transform="rotate(25 48 88)" fill="#8fa382"/>
+        <circle cx="28" cy="92" r="24" fill="url(#roseGrad1)"/>
+        <circle cx="52" cy="98" r="15" fill="url(#roseGrad2)"/>
+      </svg>
+      <svg class="w-24 h-24 -mr-5 -mb-5 scale-x-[-1]" viewBox="0 0 120 120">
+        <ellipse cx="48" cy="88" rx="16" ry="7" transform="rotate(25 48 88)" fill="#8fa382"/>
+        <circle cx="28" cy="92" r="24" fill="url(#roseGrad1)"/>
+        <circle cx="52" cy="98" r="15" fill="url(#roseGrad2)"/>
+      </svg>
+    </div>
+
+    <!-- ================= SECTION 1: HERO / COUPLE INTRODUCTION WITH 3D TILT ARCH ================= -->
+    <section class="min-h-[100dvh] flex flex-col items-center justify-center px-6 py-8 relative z-10 perspective-1200">
+      <div class="gold-arch gold-foil-sheen tilt-3d-card w-full max-w-[345px] min-h-[575px] flex flex-col items-center justify-between px-5 py-8 text-center bg-white/55 backdrop-blur-xs">
+        <!-- Soft Romantic Slowly-Zooming Silhouette Backdrop inside Arch -->
+        <div class="absolute inset-0 pointer-events-none overflow-hidden opacity-25 arch-bg-zoom">
+          <svg class="w-full h-full object-cover" viewBox="0 0 340 560" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <radialGradient id="archSun" cx="50%" cy="32%" r="60%">
+                <stop offset="0%" stop-color="#f5d5b8"/>
+                <stop offset="55%" stop-color="#e3c6be"/>
+                <stop offset="100%" stop-color="#cbb4ae"/>
+              </radialGradient>
+            </defs>
+            <rect width="340" height="560" fill="url(#archSun)"/>
+            <circle cx="70" cy="40" r="85" fill="#7c7564" opacity="0.45"/>
+            <circle cx="170" cy="20" r="95" fill="#635d4f" opacity="0.5"/>
+            <circle cx="270" cy="45" r="80" fill="#7c7564" opacity="0.45"/>
+            <path d="M132 560 L138 355 C138 330, 165 325, 168 350 L172 560 Z" fill="#8f7874" opacity="0.45"/>
+            <circle cx="152" cy="312" r="18" fill="#8f7874" opacity="0.45"/>
+            <path d="M172 560 L176 365 C178 342, 206 342, 212 370 L226 560 Z" fill="#9e827d" opacity="0.4"/>
+            <circle cx="192" cy="324" r="16" fill="#9e827d" opacity="0.4"/>
+          </svg>
+        </div>
+
+        <!-- Ganpati Bappa Sacred Medallion -->
+        <div class="relative z-10 flex flex-col items-center pop-3d hero-stagger">
+          <div class="w-16 h-16 rounded-full border border-[#cfa855]/85 bg-[#fffaf6]/95 flex items-center justify-center shadow-[0_6px_18px_rgba(207,168,85,0.28)]">
+            <svg class="w-10 h-10 text-[#b88b32]" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M26 16 L32 8 L38 16 Z"/>
+              <path d="M24 20 H40"/>
+              <path d="M23 23 C14 21, 13 35, 22 36"/>
+              <path d="M41 23 C50 21, 51 35, 42 36"/>
+              <path d="M23 23 C25 18, 39 18, 41 23"/>
+              <path d="M32 20 V24" stroke="#b9384c"/>
+              <path d="M29 28 C29 36, 28 44, 34 46 C38 47, 40 43, 37 41"/>
+              <path d="M21 51 Q32 47 43 51 Q32 56 21 51 Z"/>
+            </svg>
+          </div>
+          <span data-i18n="shreeGaneshaya" class="font-serif-display text-[10.5px] font-semibold text-[#9b7a42] mt-1.5 tracking-wider">
+            ॥ श्री गणेशाय नमः ॥
+          </span>
+        </div>
+
+        <!-- Couple Details -->
+        <div class="relative z-10 my-auto py-2">
+          <p data-i18n="togetherWith" class="font-sans-clean text-[9.5px] font-semibold tracking-[0.22em] text-[#9b7a42] uppercase mb-3 hero-stagger">
+            TOGETHER WITH THEIR FAMILIES
+          </p>
+
+          <h2 id="display-groom" data-i18n="groomName" class="font-serif-display text-[38px] leading-tight text-[#6e1f2f] font-medium hero-stagger">
+            Dipak
+          </h2>
+          <p data-i18n="sonOf" class="font-sans-clean text-[8.5px] font-semibold tracking-[0.2em] text-[#7c6662] uppercase mt-1 hero-stagger">
+            SON OF
+          </p>
+          <p id="display-groom-parents" data-i18n="groomParents" class="font-sans-clean text-[11px] text-[#5e4a47] mt-0.5 hero-stagger">
+            Mr. Asaram Ghige &amp; Mrs. Indu Ghige
+          </p>
+
+          <div class="font-serif-display italic text-[26px] text-[#c59a45] my-2 hero-stagger">
+            &amp;
+          </div>
+
+          <h2 id="display-bride" data-i18n="brideName" class="font-serif-display text-[38px] leading-tight text-[#6e1f2f] font-medium hero-stagger">
+            Priya
+          </h2>
+          <p data-i18n="daughterOf" class="font-sans-clean text-[8.5px] font-semibold tracking-[0.2em] text-[#7c6662] uppercase mt-1 hero-stagger">
+            DAUGHTER OF
+          </p>
+          <p id="display-bride-parents" data-i18n="brideParents" class="font-sans-clean text-[11px] text-[#5e4a47] mt-0.5 hero-stagger">
+            Mr. Raju Pendu &amp; Mrs. Laxmi Pendu
+          </p>
+
+          <p data-i18n="inviteLine" class="font-serif-display italic text-[13.5px] leading-relaxed text-[#5c3a3e] mt-4 px-1 hero-stagger">
+            Together with their families, Dipak &amp; Priya request the pleasure of your company at their wedding.
+          </p>
+        </div>
+
+        <!-- Scroll Down Prompt -->
+        <a href="#divine-blessings" class="relative z-10 flex flex-col items-center text-[#7c6662] hover:text-[#6e1f2f] transition-colors hero-stagger">
+          <span data-i18n="scrollLabel" class="font-sans-clean text-[8.5px] font-semibold tracking-[0.26em] uppercase mb-1">SCROLL</span>
+          <svg class="w-5 h-5 text-[#6e1f2f] chevron-bounce" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="7 7 12 12 17 7"></polyline>
+            <polyline points="7 13 12 18 17 13"></polyline>
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- Ornamental Filigree Divider -->
+    <div class="royal-divider my-2 px-10 relative z-10">
+      <span class="text-[#cfa855] text-sm">❖</span>
+    </div>
+
+    <!-- ================= SECTION 2: DIVINE BLESSINGS OF MAHADEV & PARVATI ================= -->
+    <section id="divine-blessings" class="gsap-section py-12 px-6 relative z-10 flex flex-col items-center text-center perspective-1200">
+      <p data-i18n="divineEyebrow" class="gsap-reveal font-sans-clean text-[9.5px] font-semibold tracking-[0.26em] text-[#9b7a42] uppercase">
+        DIVINE GRACE &amp; ETERNAL UNION
+      </p>
+      <h2 data-i18n="mahadevParvatiHeading" class="gsap-reveal font-serif-display text-[28px] text-[#6e1f2f] mt-1 mb-6">
+        Mahadev &amp; Parvati Blessings
+      </h2>
+
+      <!-- 3D Tilt Celestial Kailash Shrine Card -->
+      <div class="gsap-reveal gold-foil-sheen tilt-3d-card w-full max-w-[350px] rounded-[28px] bg-gradient-to-b from-[#2b1329] via-[#4a1834] to-[#6e1f2f] text-[#f8e7c2] p-6 relative overflow-hidden shadow-[0_24px_55px_rgba(43,19,41,0.34)] border border-[#cfa855]/60">
+        <div class="absolute inset-3 border border-[#cfa855]/45 rounded-[22px] pointer-events-none"></div>
+        <div class="absolute inset-[17px] border border-[#cfa855]/20 rounded-[18px] pointer-events-none"></div>
+
+        <span class="sparkle-twinkle absolute top-8 left-8 text-[#f8e7c2] text-xs">✦</span>
+        <span class="sparkle-twinkle absolute top-12 right-9 text-[#f3c969] text-sm" style="animation-delay: 0.7s;">✦</span>
+        <span class="sparkle-twinkle absolute bottom-16 left-7 text-[#f3c969] text-xs" style="animation-delay: 1.4s;">✦</span>
+        <span class="sparkle-twinkle absolute bottom-20 right-8 text-[#f8e7c2] text-xs" style="animation-delay: 2.1s;">✦</span>
+
+        <p data-i18n="harHarMahadev" class="font-serif-display text-[13px] tracking-[0.14em] text-[#f3c969] mt-1">
+          ॥ ॐ नमः शिवाय • गौरीशंकराय नमः ॥
+        </p>
+
+        <div class="relative my-4 flex items-center justify-center pop-3d">
+          <div class="w-40 h-40 rounded-full bg-radial from-[#cfa855]/25 via-[#cfa855]/5 to-transparent flex items-center justify-center relative">
+            <svg class="absolute inset-0 w-full h-full chakra-spin text-[#cfa855]/40" viewBox="0 0 160 160" fill="none" stroke="currentColor" stroke-width="0.9">
+              <circle cx="80" cy="80" r="72" stroke-dasharray="3 5"/>
+              <circle cx="80" cy="80" r="62"/>
+              <polygon points="80,10 140,115 20,115" stroke-opacity="0.45"/>
+              <polygon points="80,150 140,45 20,45" stroke-opacity="0.45"/>
+            </svg>
+
+            <svg class="w-32 h-32 relative z-10 drop-shadow-[0_0_16px_rgba(243,201,105,0.45)]" viewBox="0 0 120 120" fill="none">
+              <path d="M76 24 A11 11 0 1 0 88 36 A8.5 8.5 0 1 1 76 24 Z" fill="#fff3cf"/>
+              <g stroke="#f3c969" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="32" y1="24" x2="32" y2="92"/>
+                <path d="M25 32 C25 25, 32 23, 32 23 C32 23, 39 25, 39 32"/>
+                <path d="M25 32 Q25 39 32 39 Q39 39 39 32"/>
+                <polygon points="27,48 37,48 32,53" fill="#cfa855" fill-opacity="0.5"/>
+                <polygon points="27,58 37,58 32,53" fill="#cfa855" fill-opacity="0.5"/>
+              </g>
+              <g stroke="#f7b2c4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="88" y1="45" x2="88" y2="92"/>
+                <path d="M88 36 C83 43, 83 49, 88 53 C93 49, 93 43, 88 36 Z" fill="#f7b2c4" fill-opacity="0.35"/>
+                <path d="M80 44 C81 49, 84 52, 88 53"/>
+                <path d="M96 44 C95 49, 92 52, 88 53"/>
+              </g>
+              <path d="M49 76 V53 A11 11 0 0 1 71 53 V76 Z" fill="url(#divineHalo)" stroke="#fff3cf" stroke-width="1.8"/>
+              <line x1="54" y1="50" x2="66" y2="50" stroke="#fff3cf" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="53" y1="54" x2="67" y2="54" stroke="#fff3cf" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="54" y1="58" x2="66" y2="58" stroke="#fff3cf" stroke-width="1.5" stroke-linecap="round"/>
+              <ellipse cx="60" cy="54" rx="1.6" ry="2.8" fill="#ff595e"/>
+              <path d="M39 76 H83 L78 84 H42 Z" fill="#f3c969" fill-opacity="0.45" stroke="#fff3cf" stroke-width="1.6" stroke-linejoin="round"/>
+              <path d="M44 84 H76 L79 91 H41 Z" fill="#cfa855" fill-opacity="0.3" stroke="#f3c969" stroke-width="1.4"/>
+              <path d="M34 96 Q60 88 86 96 Q60 104 34 96 Z" fill="#f7b2c4" fill-opacity="0.35" stroke="#f8e7c2" stroke-width="1.2"/>
+            </svg>
+          </div>
+        </div>
+
+        <p data-i18n="shivParvatiVerse" class="font-serif-display italic text-[14.5px] leading-relaxed text-[#fff5dc] px-2">
+          “May Lord Mahadev &amp; Goddess Parvati shower eternal love, harmony, strength, and lifelong togetherness upon Dipak &amp; Priya.”
+        </p>
+
+        <div class="w-20 h-[1px] bg-gradient-to-r from-transparent via-[#cfa855] to-transparent mx-auto my-3"></div>
+
+        <p data-i18n="shivParvatiSub" class="font-sans-clean text-[9.5px] tracking-[0.18em] text-[#e6c98a] uppercase">
+          शिव-पार्वतीच्या कृपाशीर्वादाने शुभमंगल सावधान
+        </p>
+      </div>
+    </section>
+
+    <!-- Ornamental Filigree Divider -->
+    <div class="royal-divider my-2 px-10 relative z-10">
+      <span class="text-[#cfa855] text-sm">❖</span>
+    </div>
+
+    <!-- ================= SECTION 3: SAVE THE DATE — PULL TO REVEAL & LUXURY COUNTDOWN ================= -->
+    <section id="save-the-date" class="gsap-section py-12 px-6 flex flex-col items-center text-center relative z-10">
+      <p data-i18n="saveDateEyebrow" class="gsap-reveal font-sans-clean text-[9.5px] font-semibold tracking-[0.26em] text-[#9b7a42] uppercase">
+        SAVE THE DATE
+      </p>
+      <h2 data-i18n="pullToReveal" class="gsap-reveal font-serif-display text-[30px] text-[#6e1f2f] mt-1 mb-7">
+        Pull to Reveal
+      </h2>
+
+      <!-- Interactive Scroll Apparatus -->
+      <div class="gsap-reveal w-full max-w-[330px] flex flex-col items-center relative">
+        <div class="absolute top-14 inset-x-0 pointer-events-none select-none overflow-hidden opacity-[0.06]">
+          <span class="font-serif-display italic text-5xl whitespace-nowrap text-[#6e1f2f]">Save the Date</span>
+        </div>
+
+        <!-- Top Golden Rod -->
+        <div class="golden-rod w-full z-20">
+          <div class="rod-cap-left"></div>
+          <div class="rod-cap-right"></div>
+        </div>
+
+        <!-- Unrolling Scroll Body -->
+        <div id="scroll-body" class="scroll-parchment w-[88%] relative z-10" style="height: 0px;">
+          <div class="m-2.5 border border-[#cfa855]/55 py-5 px-4 relative flex flex-col items-center justify-center min-h-[246px]">
+            <div class="absolute inset-1 border border-[#cfa855]/25 pointer-events-none"></div>
+
+            <!-- Corner Roses inside Scroll -->
+            <svg class="absolute -top-2 -left-2 w-12 h-12 pointer-events-none" viewBox="0 0 60 60">
+              <circle cx="18" cy="18" r="12" fill="url(#roseGrad1)"/>
+              <circle cx="30" cy="14" r="8" fill="url(#roseGrad2)"/>
+            </svg>
+            <svg class="absolute -top-2 -right-2 w-12 h-12 pointer-events-none scale-x-[-1]" viewBox="0 0 60 60">
+              <circle cx="18" cy="18" r="12" fill="url(#roseGrad2)"/>
+              <circle cx="30" cy="14" r="8" fill="url(#roseGrad1)"/>
+            </svg>
+            <svg class="absolute -bottom-2 -right-2 w-14 h-14 pointer-events-none" viewBox="0 0 60 60">
+              <circle cx="42" cy="42" r="13" fill="url(#roseGrad1)"/>
+              <circle cx="28" cy="46" r="8" fill="url(#roseGrad2)"/>
+            </svg>
+            <svg class="absolute -bottom-2 -left-2 w-12 h-12 pointer-events-none" viewBox="0 0 60 60">
+              <circle cx="16" cy="44" r="10" fill="url(#roseGrad2)"/>
+            </svg>
+
+            <!-- Ganesh Emblem -->
+            <svg class="w-8 h-8 text-[#b88b32] mb-2" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <path d="M26 16 L32 8 L38 16 Z"/>
+              <path d="M23 23 C14 21, 13 35, 22 36"/>
+              <path d="M41 23 C50 21, 51 35, 42 36"/>
+              <path d="M29 28 C29 36, 28 44, 34 46 C38 47, 40 43, 37 41"/>
+            </svg>
+
+            <p id="scroll-day" data-i18n="weddingDay" class="font-sans-clean text-[9.5px] font-semibold tracking-[0.26em] text-[#9b7a42] uppercase">
+              MONDAY
+            </p>
+            <div id="scroll-date-num" data-i18n="weddingDateNum" class="font-serif-display text-[46px] font-bold leading-none text-[#6e1f2f] my-1">
+              14
+            </div>
+            <div id="scroll-month" data-i18n="weddingMonth" class="font-serif-display italic text-[22px] text-[#4b111d]">
+              December
+            </div>
+            <div id="scroll-year" data-i18n="weddingYear" class="font-sans-clean text-[11px] tracking-[0.26em] text-[#7c6662] mt-1">
+              2026
+            </div>
+            <p id="scroll-muhurat" data-i18n="weddingMuhurat" class="font-sans-clean text-[9.5px] text-[#6e5652] mt-3 pt-2.5 border-t border-[#cfa855]/30">
+              Pheras at 12:21 pm • Atithi Banquet Hall
+            </p>
+          </div>
+        </div>
+
+        <!-- Bottom Golden Rod -->
+        <div class="golden-rod w-full z-20 -mt-[2px]">
+          <div class="rod-cap-left"></div>
+          <div class="rod-cap-right"></div>
+        </div>
+
+        <!-- Hanging Silk Tassel Handle -->
+        <div id="tassel-handle" class="tassel-handle flex flex-col items-center -mt-[1px] z-20 relative" title="Drag down or tap to unroll">
+          <div class="w-[2px] h-7 bg-gradient-to-b from-[#9d7528] to-[#cfa855]"></div>
+          <div class="w-3.5 h-2 rounded-t-full bg-[#cfa855]"></div>
+          <div class="w-4 h-4 rounded-full bg-radial from-[#9e2b42] to-[#531320] shadow-sm border border-[#cfa855]/60"></div>
+          <div class="w-4 h-1.5 bg-[#e6c475] rounded-xs"></div>
+          <svg class="w-6 h-12 -mt-0.5" viewBox="0 0 24 48">
+            <line x1="7" y1="0" x2="5" y2="46" stroke="#6e1f2f" stroke-width="1.6" stroke-linecap="round"/>
+            <line x1="9.5" y1="0" x2="8.5" y2="47" stroke="#852639" stroke-width="1.6" stroke-linecap="round"/>
+            <line x1="12" y1="0" x2="12" y2="48" stroke="#591523" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="14.5" y1="0" x2="15.5" y2="47" stroke="#852639" stroke-width="1.6" stroke-linecap="round"/>
+            <line x1="17" y1="0" x2="19" y2="46" stroke="#6e1f2f" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+
+          <!-- Animated Pointer Hand Hint -->
+          <div id="drag-hand-hint" class="absolute -right-7 top-9 pointer-events-none hand-hint">
+            <svg class="w-7 h-7 drop-shadow" viewBox="0 0 24 24" fill="#ffffff" stroke="#4b111d" stroke-width="1.5">
+              <path d="M9 11V4a1.5 1.5 0 0 1 3 0v5h1.5a1.5 1.5 0 0 1 1.5 1.5v.5h1a1.5 1.5 0 0 1 1.5 1.5v3.5a5 5 0 0 1-5 5h-2a5 5 0 0 1-4.5-2.8L4.3 14.5a1.3 1.3 0 0 1 2-1.5L9 15v-4z"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Hint Pill / Revealed Caption -->
+        <div id="scroll-status-pill" class="mt-5 px-4 py-1.5 rounded-full bg-white/85 border border-[#cfa855]/35 shadow-2xs font-sans-clean text-[10.5px] font-medium text-[#6e5652] transition-all">
+          Drag or tap the tassel down
+        </div>
+
+        <!-- ================= UPGRADED LUXURY COUNTDOWN + LIVE CURRENT TIME ================= -->
+        <div id="countdown-box" class="mt-7 w-full max-w-[350px] transition-all duration-700">
+          <div class="glass-luxury gold-foil-sheen rounded-[26px] p-4 sm:p-5 border border-[#cfa855]/50 shadow-[0_18px_42px_rgba(110,31,47,0.12)] relative overflow-hidden">
+            <!-- Subtle Corner Gold Flourishes -->
+            <div class="absolute inset-2 border border-[#cfa855]/25 rounded-[20px] pointer-events-none"></div>
+
+            <!-- Live Current Time & Date Strip -->
+            <div class="relative z-10 flex items-center justify-between gap-2 px-3 py-2 rounded-2xl bg-[#fbf6f0]/90 border border-[#cfa855]/35 mb-4">
+              <div class="flex items-center gap-2 text-left">
+                <span class="relative flex h-2 w-2 shrink-0">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#cfa855] opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-2 w-2 bg-[#6e1f2f]"></span>
+                </span>
+                <div>
+                  <p class="font-sans-clean text-[7.5px] font-semibold tracking-[0.2em] text-[#9b7a42] uppercase leading-none">
+                    CURRENT TIME
+                  </p>
+                  <p id="live-current-date" class="font-sans-clean text-[9.5px] font-medium text-[#6e5652] mt-0.5 leading-none">
+                    Mon, 07 Dec 2026
+                  </p>
+                </div>
+              </div>
+              <div id="live-current-time" class="font-serif-display text-[15px] font-semibold text-[#6e1f2f] tracking-wide tabular-nums">
+                --:--:-- PM
+              </div>
+            </div>
+
+            <!-- Section Divider Title -->
+            <div class="relative z-10 flex items-center justify-center gap-2 mb-3">
+              <span class="h-[1px] w-8 bg-gradient-to-r from-transparent to-[#cfa855]/70"></span>
+              <span class="font-sans-clean text-[8.5px] font-semibold tracking-[0.24em] text-[#9b7a42] uppercase">
+                COUNTDOWN TO SHUBH MUHURAT
+              </span>
+              <span class="h-[1px] w-8 bg-gradient-to-l from-transparent to-[#cfa855]/70"></span>
+            </div>
+
+            <!-- 4-Card Royal Countdown Tiles -->
+            <div class="relative z-10 grid grid-cols-4 gap-2">
+              <!-- Days -->
+              <div class="rounded-2xl bg-gradient-to-b from-[#772133] to-[#4c101c] border border-[#cfa855]/60 py-2.5 px-1 shadow-md flex flex-col items-center justify-center">
+                <span id="cd-days" class="font-serif-display text-[24px] font-bold leading-none text-[#f8e7c2] tabular-nums">07</span>
+                <span data-i18n="cdDays" class="font-sans-clean text-[7.5px] font-semibold tracking-[0.22em] uppercase text-[#e6c98a] mt-1.5">DAYS</span>
+              </div>
+
+              <!-- Hours -->
+              <div class="rounded-2xl bg-gradient-to-b from-[#772133] to-[#4c101c] border border-[#cfa855]/60 py-2.5 px-1 shadow-md flex flex-col items-center justify-center">
+                <span id="cd-hours" class="font-serif-display text-[24px] font-bold leading-none text-[#f8e7c2] tabular-nums">00</span>
+                <span data-i18n="cdHrs" class="font-sans-clean text-[7.5px] font-semibold tracking-[0.22em] uppercase text-[#e6c98a] mt-1.5">HRS</span>
+              </div>
+
+              <!-- Minutes -->
+              <div class="rounded-2xl bg-gradient-to-b from-[#772133] to-[#4c101c] border border-[#cfa855]/60 py-2.5 px-1 shadow-md flex flex-col items-center justify-center">
+                <span id="cd-mins" class="font-serif-display text-[24px] font-bold leading-none text-[#f8e7c2] tabular-nums">00</span>
+                <span data-i18n="cdMin" class="font-sans-clean text-[7.5px] font-semibold tracking-[0.22em] uppercase text-[#e6c98a] mt-1.5">MIN</span>
+              </div>
+
+              <!-- Seconds (Champagne Gold Highlight Tile) -->
+              <div class="rounded-2xl bg-gradient-to-b from-[#fffaf0] to-[#f4e4c1] border border-[#cfa855] py-2.5 px-1 shadow-md flex flex-col items-center justify-center">
+                <span id="cd-secs" class="font-serif-display text-[24px] font-bold leading-none text-[#6e1f2f] tabular-nums">00</span>
+                <span data-i18n="cdSec" class="font-sans-clean text-[7.5px] font-semibold tracking-[0.22em] uppercase text-[#9b7a42] mt-1.5">SEC</span>
+              </div>
+            </div>
+
+            <!-- Target Muhurat Pill & Add to Calendar CTA -->
+            <div class="relative z-10 mt-4 pt-3 border-t border-[#cfa855]/30 flex flex-col items-center gap-2.5">
+              <p class="font-serif-display italic text-[12px] text-[#6e1f2f]">
+                14 December 2026 • 12:21 PM
+              </p>
+
+              <button id="add-calendar-btn" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#cfa855]/70 bg-[#6e1f2f] hover:bg-[#531320] text-[#f8e7c2] font-sans-clean text-[9.5px] font-semibold tracking-[0.18em] uppercase transition-all shadow-md cursor-pointer">
+                <svg class="w-3.5 h-3.5 text-[#f3c969]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                  <line x1="16" y1="2" x2="16" y2="6"></line>
+                  <line x1="8" y1="2" x2="8" y2="6"></line>
+                  <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+                <span data-i18n="addToCalendar">ADD TO CALENDAR</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FEATURED SAVE THE DATE ILLUSTRATION CARD ================= -->
+    <section class="gsap-section py-8 px-6 relative z-10 flex flex-col items-center text-center perspective-1200">
+      <p data-i18n="savedatebanner" class="gsap-reveal mb-4 font-sans-clean text-[9.5px] font-semibold tracking-[0.26em] text-[#9b7a42] uppercase">
+        A Day to Remember
+      </p>
+
+      <div class="gsap-reveal glass-luxury gold-foil-sheen tilt-3d-card w-full max-w-[350px] rounded-[26px] p-3.5 relative">
+        <!-- Decorative Corner Rose -->
+        <svg class="absolute -top-3 -right-3 w-14 h-14 pointer-events-none z-20" viewBox="0 0 60 60">
+          <circle cx="38" cy="22" r="14" fill="url(#roseGrad1)"/>
+          <circle cx="24" cy="18" r="9" fill="url(#roseGrad2)"/>
+        </svg>
+
+        <div class="relative overflow-hidden rounded-[20px] border border-[#cfa855]/35">
+          <img
+            src="images/save-date.webp"
+            alt="Save the Date — We are Getting Married Soon"
+            class="w-full object-cover hover:scale-[1.03] transition-transform duration-700"
+          />
+        </div>
+        <p data-i18n="saveDateCaption" class="font-serif-display italic text-[14px] text-[#6e1f2f] mt-3 mb-1">
+          Two hearts, one soul, a lifetime of togetherness
+        </p>
+      </div>
+    </section>
+
+    <!-- Ornamental Filigree Divider -->
+    <div class="royal-divider my-2 px-10 relative z-10">
+      <span class="text-[#cfa855] text-sm">❖</span>
+    </div>
+
+    <!-- ================= UPGRADED PRE-WEDDING SHOOTS (MULTI-VIDEO CINEMA & 6-FRAME GALLERY) ================= -->
+    <section id="pre-wedding" class="gsap-section py-12 px-5 relative z-10 flex flex-col items-center text-center perspective-1200">
+      <!-- Ornamental Header Badge -->
+      <div class="gsap-reveal inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#6e1f2f]/8 border border-[#cfa855]/45 mb-2">
+        <span class="text-[#cfa855] text-[10px]">✦</span>
+        <p data-i18n="images/preWeddingEyebrow" class="font-sans-clean text-[9px] font-semibold tracking-[0.26em] text-[#9b7a42] uppercase">
+          OUR LOVE STORY IN FRAMES
+        </p>
+        <span class="text-[#cfa855] text-[10px]">✦</span>
+      </div>
+
+      <h2 data-i18n="images/preWeddingHeading" class="gsap-reveal font-serif-display text-[30px] text-[#6e1f2f] mt-0.5">
+        Pre-Wedding Shoots
+      </h2>
+      <p data-i18n="images/preWeddingSub" class="gsap-reveal font-serif-display italic text-[13.5px] text-[#6e5652] mt-1.5 mb-6 max-w-[320px]">
+        Candid laughter, stolen glances, and timeless moments captured before we say “I Do”.
+      </p>
+
+      <!-- 1. ROYAL MULTI-VIDEO CINEMA SHOWCASE -->
+      <div class="gsap-reveal gold-foil-sheen tilt-3d-card w-full max-w-[355px] rounded-[28px] bg-gradient-to-b from-[#6e1f2f] via-[#561523] to-[#3c0b15] p-4 mb-8 relative shadow-[0_22px_50px_rgba(75,17,29,0.28)] border border-[#cfa855]/60">
+        <div class="absolute inset-2.5 border border-[#cfa855]/35 rounded-[22px] pointer-events-none"></div>
+
+        <!-- Top Cinema Header & Reel Counter -->
+        <div class="relative z-10 flex items-center justify-between mb-3 px-1">
+          <div class="flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-[#f3c969] animate-pulse"></span>
+            <span id="active-video-label" data-i18n="ChapterBegins" class="font-sans-clean text-[9.5px] font-semibold tracking-[0.18em] text-[#f8e7c2] uppercase">
+              A New Chapter Begins
+            </span>
+          </div>
+          <span id="active-video-badge" class="px-2.5 py-0.5 rounded-full bg-[#cfa855]/20 border border-[#cfa855]/55 text-[#f3c969] font-sans-clean text-[8px] font-semibold tracking-widest uppercase">
+            REEL 01 / 03
+          </span>
+        </div>
+
+        <!-- Video Switcher Pills -->
+        <div class="relative z-10 grid grid-cols-3 gap-1.5 mb-3">
+          <button type="button" class="video-tab-btn active px-2 py-1.5 rounded-xl bg-[#cfa855] text-[#3c0b15] font-sans-clean text-[8.5px] font-bold tracking-wider uppercase transition-all cursor-pointer shadow-xs"
+            data-src="https://birlaevara-sarjapur.com/assets/video/video1.mp4"
+            data-poster="images/cover.jpg"
+            data-title="A New Chapter Begins"
+            data-caption="Tap play to watch our romantic pre-wedding teaser reel"
+            data-badge="REEL 01 / 03">
+            Teaser Film
+          </button>
+          <button type="button" class="video-tab-btn px-2 py-1.5 rounded-xl bg-[#3c0b15]/70 border border-[#cfa855]/40 text-[#f8e7c2] hover:border-[#cfa855] font-sans-clean text-[8.5px] font-semibold tracking-wider uppercase transition-all cursor-pointer"
+            data-src="video/video-2.mp4"
+            data-poster="video/prewedding-1.jpg"
+            data-title="Save The Date • 14 Dec"
+            data-caption="Our official 3D animated Save-The-Date announcement"
+            data-badge="REEL 02 / 03">
+            Save The Date
+          </button>
+          <button type="button" class="video-tab-btn px-2 py-1.5 rounded-xl bg-[#3c0b15]/70 border border-[#cfa855]/40 text-[#f8e7c2] hover:border-[#cfa855] font-sans-clean text-[8.5px] font-semibold tracking-wider uppercase transition-all cursor-pointer"
+            data-src="video/video-3.mp4"
+            data-poster="video/prewedding-2.jpg"
+            data-title="Behind The Smiles"
+            data-caption="Unscripted bloopers, laughter & candid moments on set"
+            data-badge="REEL 03 / 03">
+            Candid BTS
+          </button>
+        </div>
+
+        <!-- Main Video Player Frame -->
+        <div class="relative z-10 rounded-[18px] overflow-hidden border-2 border-[#cfa855]/65 bg-[#1a070b] shadow-xl">
+          <video
+            id="invite-video"
+            poster="images/cover.jpg"
+            controls
+            playsinline
+            preload="metadata"
+            class="w-full h-full object-cover"
+          >
+            <source id="invite-video-source" src="https://birlaevara-sarjapur.com/assets/video/video1.mp4" type="video/mp4" />
+            Your browser does not support video playback.
+          </video>
+        </div>
+
+        <p id="active-video-caption" data-i18n="images/preWeddingVideoCaption" class="relative z-10 font-serif-display italic text-[12px] text-[#f3dca2] mt-3">
+          Tap play to watch our romantic pre-wedding teaser reel
+        </p>
+      </div>
+
+      <!-- 2. INTERACTIVE GALLERY FILTER TABS -->
+      <div class="gsap-reveal flex flex-col items-center w-full max-w-[355px] mb-5">
+        <div class="flex items-center justify-center gap-2 mb-3">
+          <span class="h-[1px] w-8 bg-gradient-to-r from-transparent to-[#cfa855]"></span>
+          <span class="font-sans-clean text-[9px] font-semibold tracking-[0.22em] text-[#9b7a42] uppercase">
+            CURATED PHOTO ALBUM (6)
+          </span>
+          <span class="h-[1px] w-8 bg-gradient-to-l from-transparent to-[#cfa855]"></span>
+        </div>
+
+        <div class="inline-flex items-center gap-1.5 p-1 rounded-full bg-white/85 border border-[#cfa855]/45 shadow-2xs">
+          <button type="button" class="gallery-filter-btn active px-3.5 py-1 rounded-full bg-[#6e1f2f] text-[#f8e7c2] font-sans-clean text-[9px] font-semibold tracking-wider uppercase transition-all cursor-pointer" data-filter="all">
+            All (6)
+          </button>
+          <button type="button" class="gallery-filter-btn px-3.5 py-1 rounded-full text-[#6e1f2f] hover:bg-[#6e1f2f]/10 font-sans-clean text-[9px] font-semibold tracking-wider uppercase transition-all cursor-pointer" data-filter="romantic">
+            Romantic
+          </button>
+          <button type="button" class="gallery-filter-btn px-3.5 py-1 rounded-full text-[#6e1f2f] hover:bg-[#6e1f2f]/10 font-sans-clean text-[9px] font-semibold tracking-wider uppercase transition-all cursor-pointer" data-filter="candid">
+            Candid
+          </button>
+        </div>
+      </div>
+
+      <!-- 3. EXPANDED 6-CARD STAGGERED EDITORIAL POLAROID GALLERY -->
+      <div id="prewed-grid" class="gsap-reveal w-full max-w-[355px] grid grid-cols-2 gap-2">
+        <!-- Photo 1 -->
+        <button type="button" class="prewed-card group text-left rounded-[22px] bg-white/95 p-2.5 pb-3.5 border border-[#cfa855]/45 shadow-[0_12px_28px_rgba(110,31,47,0.1)] hover:-translate-y-1.5 hover:shadow-[0_18px_36px_rgba(110,31,47,0.18)] transition-all duration-300 cursor-pointer relative overflow-hidden"
+          data-category="romantic"
+          data-img="images/prewedding-1.jpg"
+          data-title-en="Golden Hour Promise"
+          data-title-mr="सोन्यासारखे क्षण"
+          data-loc-en="Forever Begins Here"
+          data-loc-mr="नव्या प्रवासाची चाहूल">
+          <div class="relative aspect-[4/5] w-full rounded-[15px] overflow-hidden bg-[#f6e8e8] border border-[#cfa855]/30">
+            <img src="images/prewedding-1.jpg" onerror="this.onerror=null;this.src='save-date.webp';" alt="Golden Hour Promise" class="w-full h-full object-cover object-left group-hover:scale-108 transition-transform duration-700" />
+            <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-[#4b111d]/75 backdrop-blur-xs text-[#f8e7c2] font-serif-display text-[9px] border border-[#cfa855]/40">01</span>
+            <span class="expand-badge absolute bottom-2 right-2 w-7 h-7 rounded-full bg-white/90 text-[#6e1f2f] flex items-center justify-center shadow-md group-hover:bg-[#6e1f2f] group-hover:text-[#f8e7c2] transition-all">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+            </span>
+          </div>
+          <p data-i18n="pwCard1Title" class="font-serif-display font-semibold text-[13.5px] text-[#6e1f2f] mt-2.5 leading-tight px-0.5">Golden Hour Promise</p>
+          <p data-i18n="pwCard1Sub" class="font-sans-clean text-[8.5px] font-medium tracking-wider uppercase text-[#9b7a42] mt-0.5 px-0.5">Forever Begins Here</p>
+        </button>
+
+        <!-- Photo 2 -->
+        <button type="button" class="prewed-card group text-left rounded-[22px] bg-white/95 p-2.5 pb-3.5 border border-[#cfa855]/45 shadow-[0_12px_28px_rgba(110,31,47,0.1)] hover:-translate-y-1.5 hover:shadow-[0_18px_36px_rgba(110,31,47,0.18)] transition-all duration-300 cursor-pointer relative overflow-hidden"
+          data-category="candid"
+          data-img="images/prewedding-2.jpg"
+          data-title-en="Hand in Hand"
+          data-title-mr="हातात हात घेऊन"
+          data-loc-en="Together Always"
+          data-loc-mr="कायमची साथ">
+          <div class="relative aspect-[4/5] w-full rounded-[15px] overflow-hidden bg-[#f6e8e8] border border-[#cfa855]/30">
+            <img src="images/prewedding-2.jpg" onerror="this.onerror=null;this.src='save-date.webp';" alt="Hand in Hand" class="w-full h-full object-cover object-right group-hover:scale-108 transition-transform duration-700" />
+            <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-[#4b111d]/75 backdrop-blur-xs text-[#f8e7c2] font-serif-display text-[9px] border border-[#cfa855]/40">02</span>
+            <span class="expand-badge absolute bottom-2 right-2 w-7 h-7 rounded-full bg-white/90 text-[#6e1f2f] flex items-center justify-center shadow-md group-hover:bg-[#6e1f2f] group-hover:text-[#f8e7c2] transition-all">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+            </span>
+          </div>
+          <p data-i18n="pwCard2Title" class="font-serif-display font-semibold text-[13.5px] text-[#6e1f2f] mt-2.5 leading-tight px-0.5">Hand in Hand</p>
+          <p data-i18n="pwCard2Sub" class="font-sans-clean text-[8.5px] font-medium tracking-wider uppercase text-[#9b7a42] mt-0.5 px-0.5">Together Always</p>
+        </button>
+
+        <!-- Photo 3 -->
+        <button type="button" class="prewed-card group text-left rounded-[22px] bg-white/95 p-2.5 pb-3.5 border border-[#cfa855]/45 shadow-[0_12px_28px_rgba(110,31,47,0.1)] hover:-translate-y-1.5 hover:shadow-[0_18px_36px_rgba(110,31,47,0.18)] transition-all duration-300 cursor-pointer relative overflow-hidden"
+          data-category="romantic"
+          data-img="images/prewedding-3.jpg"
+          data-title-en="Written in the Stars"
+          data-title-mr="जन्मोजन्मीचे बंध"
+          data-loc-en="Dipak &amp; Priya"
+          data-loc-mr="दिपक आणि प्रिया">
+          <div class="relative aspect-[4/5] w-full rounded-[15px] overflow-hidden bg-[#f6e8e8] border border-[#cfa855]/30">
+            <img src="images/prewedding-3.jpg" onerror="this.onerror=null;this.src='save-date.webp';" alt="Written in the Stars" class="w-full h-full object-cover object-center group-hover:scale-108 transition-transform duration-700" />
+            <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-[#4b111d]/75 backdrop-blur-xs text-[#f8e7c2] font-serif-display text-[9px] border border-[#cfa855]/40">03</span>
+            <span class="expand-badge absolute bottom-2 right-2 w-7 h-7 rounded-full bg-white/90 text-[#6e1f2f] flex items-center justify-center shadow-md group-hover:bg-[#6e1f2f] group-hover:text-[#f8e7c2] transition-all">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+            </span>
+          </div>
+          <p data-i18n="pwCard3Title" class="font-serif-display font-semibold text-[13.5px] text-[#6e1f2f] mt-2.5 leading-tight px-0.5">Written in the Stars</p>
+          <p data-i18n="pwCard3Sub" class="font-sans-clean text-[8.5px] font-medium tracking-wider uppercase text-[#9b7a42] mt-0.5 px-0.5">Dipak &amp; Priya</p>
+        </button>
+
+        <!-- Photo 4 -->
+        <button type="button" class="prewed-card group text-left rounded-[22px] bg-white/95 p-2.5 pb-3.5 border border-[#cfa855]/45 shadow-[0_12px_28px_rgba(110,31,47,0.1)] hover:-translate-y-1.5 hover:shadow-[0_18px_36px_rgba(110,31,47,0.18)] transition-all duration-300 cursor-pointer relative overflow-hidden"
+          data-category="candid"
+          data-img="images/prewedding-4.jpg"
+          data-title-en="Countdown to 14 Dec"
+          data-title-mr="आतुरता १४ डिसेंबरची"
+          data-loc-en="Alandi, Pune"
+          data-loc-mr="आळंदी, पुणे">
+          <div class="relative aspect-[4/5] w-full rounded-[15px] overflow-hidden bg-[#f6e8e8] border border-[#cfa855]/30">
+            <img src="images/prewedding-4.jpg" onerror="this.onerror=null;this.src='save-date.webp';" alt="Countdown to 14 Dec" class="w-full h-full object-cover object-top group-hover:scale-108 transition-transform duration-700" />
+            <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-[#4b111d]/75 backdrop-blur-xs text-[#f8e7c2] font-serif-display text-[9px] border border-[#cfa855]/40">04</span>
+            <span class="expand-badge absolute bottom-2 right-2 w-7 h-7 rounded-full bg-white/90 text-[#6e1f2f] flex items-center justify-center shadow-md group-hover:bg-[#6e1f2f] group-hover:text-[#f8e7c2] transition-all">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+            </span>
+          </div>
+          <p data-i18n="pwCard4Title" class="font-serif-display font-semibold text-[13.5px] text-[#6e1f2f] mt-2.5 leading-tight px-0.5">Countdown to 14 Dec</p>
+          <p data-i18n="pwCard4Sub" class="font-sans-clean text-[8.5px] font-medium tracking-wider uppercase text-[#9b7a42] mt-0.5 px-0.5">Alandi, Pune</p>
+        </button>
+
+        <!-- Photo 5 (New) -->
+        <button type="button" class="prewed-card group text-left rounded-[22px] bg-white/95 p-2.5 pb-3.5 border border-[#cfa855]/45 shadow-[0_12px_28px_rgba(110,31,47,0.1)] hover:-translate-y-1.5 hover:shadow-[0_18px_36px_rgba(110,31,47,0.18)] transition-all duration-300 cursor-pointer relative overflow-hidden"
+          data-category="romantic"
+          data-img="images/prewedding-5.jpg"
+          data-title-en="Royal Sunset Glow"
+          data-title-mr="संध्याछाया आणि प्रेम"
+          data-loc-en="Soulmates Forever"
+          data-loc-mr="अतूट नाते">
+          <div class="relative aspect-[4/5] w-full rounded-[15px] overflow-hidden bg-[#f6e8e8] border border-[#cfa855]/30">
+            <img src="images/prewedding-5.jpg" onerror="this.onerror=null;this.src='save-date.webp';" alt="Royal Sunset Glow" class="w-full h-full object-cover object-center group-hover:scale-108 transition-transform duration-700" />
+            <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-[#4b111d]/75 backdrop-blur-xs text-[#f8e7c2] font-serif-display text-[9px] border border-[#cfa855]/40">05</span>
+            <span class="expand-badge absolute bottom-2 right-2 w-7 h-7 rounded-full bg-white/90 text-[#6e1f2f] flex items-center justify-center shadow-md group-hover:bg-[#6e1f2f] group-hover:text-[#f8e7c2] transition-all">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+            </span>
+          </div>
+          <p class="font-serif-display font-semibold text-[13.5px] text-[#6e1f2f] mt-2.5 leading-tight px-0.5">Royal Sunset Glow</p>
+          <p class="font-sans-clean text-[8.5px] font-medium tracking-wider uppercase text-[#9b7a42] mt-0.5 px-0.5">Soulmates Forever</p>
+        </button>
+
+        <!-- Photo 6 (New) -->
+        <button type="button" class="prewed-card group text-left rounded-[22px] bg-white/95 p-2.5 pb-3.5 border border-[#cfa855]/45 shadow-[0_12px_28px_rgba(110,31,47,0.1)] hover:-translate-y-1.5 hover:shadow-[0_18px_36px_rgba(110,31,47,0.18)] transition-all duration-300 cursor-pointer relative overflow-hidden"
+          data-category="candid"
+          data-img="images/prewedding-6.jpg"
+          data-title-en="Laughter &amp; Love"
+          data-title-mr="हसरे क्षण"
+          data-loc-en="Two Hearts One Beat"
+          data-loc-mr="दोन मने एक श्वास">
+          <div class="relative aspect-[4/5] w-full rounded-[15px] overflow-hidden bg-[#f6e8e8] border border-[#cfa855]/30">
+            <img src="images/prewedding-6.jpg" onerror="this.onerror=null;this.src='save-date.webp';" alt="Laughter and Love" class="w-full h-full object-cover object-center group-hover:scale-108 transition-transform duration-700" />
+            <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-[#4b111d]/75 backdrop-blur-xs text-[#f8e7c2] font-serif-display text-[9px] border border-[#cfa855]/40">06</span>
+            <span class="expand-badge absolute bottom-2 right-2 w-7 h-7 rounded-full bg-white/90 text-[#6e1f2f] flex items-center justify-center shadow-md group-hover:bg-[#6e1f2f] group-hover:text-[#f8e7c2] transition-all">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+            </span>
+          </div>
+          <p class="font-serif-display font-semibold text-[13.5px] text-[#6e1f2f] mt-2.5 leading-tight px-0.5">Laughter &amp; Love</p>
+          <p class="font-sans-clean text-[8.5px] font-medium tracking-wider uppercase text-[#9b7a42] mt-0.5 px-0.5">Two Hearts One Beat</p>
+        </button>
+      </div>
+    </section>
+
+    <!-- ================= SECTION 5: RECEPTION CEREMONY 3D CARD ================= -->
+    <section class="gsap-section py-12 px-6 relative z-10 flex flex-col items-center perspective-1200">
+      <div class="gsap-reveal gold-foil-sheen tilt-3d-card w-full max-w-[350px] rounded-[26px] bg-gradient-to-b from-[#772133] via-[#621928] to-[#4c101c] text-[#f8e7c2] p-7 text-center relative overflow-hidden shadow-[0_22px_50px_rgba(75,17,29,0.28)]">
+        <div class="absolute inset-3 border border-[#cfa855]/55 rounded-[20px] pointer-events-none"></div>
+        <div class="absolute inset-[17px] border border-[#cfa855]/25 rounded-[16px] pointer-events-none"></div>
+
+        <svg class="absolute -top-3 -left-3 w-20 h-20 pointer-events-none opacity-90" viewBox="0 0 80 80">
+          <circle cx="22" cy="22" r="16" fill="url(#roseGrad1)"/>
+          <circle cx="42" cy="18" r="11" fill="url(#roseGrad2)"/>
+          <circle cx="18" cy="42" r="10" fill="url(#roseGrad2)"/>
+        </svg>
+        <svg class="absolute -bottom-3 -right-3 w-20 h-20 pointer-events-none opacity-90" viewBox="0 0 80 80">
+          <circle cx="58" cy="58" r="16" fill="url(#roseGrad1)"/>
+          <circle cx="38" cy="62" r="11" fill="url(#roseGrad2)"/>
+          <circle cx="62" cy="38" r="10" fill="url(#roseGrad2)"/>
+        </svg>
+
+        <span class="sparkle-twinkle absolute top-14 left-10 text-[#f5dfb0] text-xs">✦</span>
+        <span class="sparkle-twinkle absolute top-24 right-9 text-[#f5dfb0] text-sm" style="animation-delay: 0.9s;">✦</span>
+        <span class="sparkle-twinkle absolute bottom-20 left-9 text-[#f5dfb0] text-xs" style="animation-delay: 1.5s;">✦</span>
+
+        <p data-i18n="receptionEyebrow" class="font-sans-clean text-[9px] font-semibold tracking-[0.26em] text-[#e6c98a] uppercase mt-2">
+          YOU ARE INVITED TO THE
+        </p>
+
+        <h2 data-i18n="receptionHeading" class="font-serif-display text-[30px] leading-tight text-[#f8e7c2] mt-2">
+          Reception Ceremony
+        </h2>
+
+        <div class="my-5 flex justify-center pop-3d">
+          <svg class="w-12 h-14" viewBox="0 0 64 72" fill="none">
+            <path d="M22 10 L23.5 14 L27.5 15.5 L23.5 17 L22 21 L20.5 17 L16.5 15.5 L20.5 14 Z" fill="#f7e3b2"/>
+            <g transform="rotate(-6 24 44)">
+              <path d="M18 22 H30 L28.5 39 C28.2 42 26 44 24 44 C22 44 19.8 42 19.5 39 Z" fill="#f2c96b" fill-opacity="0.85" stroke="#fae6b8" stroke-width="1.3"/>
+              <line x1="24" y1="44" x2="24" y2="60" stroke="#fae6b8" stroke-width="1.5"/>
+              <line x1="18" y1="60" x2="30" y2="60" stroke="#fae6b8" stroke-width="1.6" stroke-linecap="round"/>
+            </g>
+            <g transform="rotate(6 40 44)">
+              <path d="M34 22 H46 L44.5 39 C44.2 42 42 44 40 44 C38 44 35.8 42 35.5 39 Z" fill="#f2c96b" fill-opacity="0.85" stroke="#fae6b8" stroke-width="1.3"/>
+              <line x1="40" y1="44" x2="40" y2="60" stroke="#fae6b8" stroke-width="1.5"/>
+              <line x1="34" y1="60" x2="46" y2="60" stroke="#fae6b8" stroke-width="1.6" stroke-linecap="round"/>
+            </g>
+          </svg>
+        </div>
+
+        <p id="reception-date" data-i18n="receptionDate" class="font-serif-display text-[19px] text-[#fff6e3]">
+          Monday, 14 December 2026
+        </p>
+
+        <p id="reception-time" data-i18n="receptionTime" class="font-sans-clean text-[11.5px] font-medium text-[#f3dca2] mt-3">
+          3:00 pm onwards
+        </p>
+        <p id="reception-line" data-i18n="receptionLine" class="font-sans-clean text-[11px] text-[#edd8b4] mt-1">
+          Dinner &amp; Capturing Memories
+        </p>
+        <p id="reception-venue" data-i18n="receptionVenue" class="font-sans-clean text-[11px] text-[#edd8b4]/90 mt-1">
+          Atithi Banquet Hall, Alandi
+        </p>
+
+        <div class="mt-6 mb-2 inline-block px-4 py-2 rounded-full border border-[#cfa855]/55 bg-[#450e19]/50">
+          <p data-i18n="receptionTag" class="font-sans-clean text-[8.5px] font-semibold tracking-[0.2em] text-[#f3dca2] uppercase">
+            BLESSINGS &amp; CELEBRATION
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SECTION 6: LOCATION ("HOW TO REACH") ================= -->
+    <section class="gsap-section py-12 px-6 relative z-10 text-center flex flex-col items-center perspective-1200">
+      <p data-i18n="locationEyebrow" class="gsap-reveal font-sans-clean text-[9.5px] font-semibold tracking-[0.26em] text-[#9b7a42] uppercase">
+        LOCATION
+      </p>
+      <h2 data-i18n="howToReach" class="gsap-reveal font-serif-display text-[30px] text-[#6e1f2f] mt-1 mb-6">
+        How to Reach
+      </h2>
+
+      <!-- Illustrated Alandi Route Map Card -->
+      <a id="map-card-link" href="https://maps.app.goo.gl/BZy5rXUEpRbzrNj5A" target="_blank" rel="noopener noreferrer" class="gsap-reveal tilt-3d-card block w-full max-w-[350px] h-[205px] rounded-[22px] overflow-hidden relative shadow-[0_14px_34px_rgba(110,31,47,0.12)] border border-[#cfa855]/35 group">
+        <svg class="w-full h-full" viewBox="0 0 360 210" preserveAspectRatio="xMidYMid slice">
+          <rect width="360" height="210" fill="#f3ece4"/>
+          <path d="M135 120 L195 102 L265 210 L145 210 Z" fill="#ebe3d7" opacity="0.65"/>
+          <path d="M235 95 L360 95 L360 210 L275 210 Z" fill="#ebe3d7" opacity="0.5"/>
+          <path d="M-10 15 Q25 45 75 56 Q135 66 192 72 Q212 75 224 102 L275 215 L252 215 L204 106 Q195 86 178 84 Q125 78 68 68 Q18 58 -10 34 Z" fill="#d7e4e3"/>
+          <text x="112" y="64" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="5.5" font-weight="600" letter-spacing="1.2" fill="#6f8786">INDRAYANI RIVER</text>
+          <g stroke="#ffffff" stroke-width="3" fill="none" opacity="0.8">
+            <path d="M125 0 L118 65"/>
+            <path d="M155 0 L148 70"/>
+            <path d="M225 0 L212 75"/>
+            <path d="M262 0 L248 92"/>
+            <path d="M200 52 L365 78"/>
+            <path d="M235 95 L365 112"/>
+            <path d="M305 15 L278 165"/>
+          </g>
+          <path d="M-10 82 L145 126 L102 215" fill="none" stroke="#f7e8c8" stroke-width="8.5" stroke-linejoin="round"/>
+          <path d="M-10 82 L145 126 L102 215" fill="none" stroke="#ffffff" stroke-width="5" stroke-linejoin="round"/>
+          <g transform="translate(22, 91)">
+            <rect x="-9" y="-5" width="18" height="10" rx="2" fill="#f7e8c8" stroke="#cfa855" stroke-width="0.8"/>
+            <text x="0" y="2" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="5.5" font-weight="700" fill="#8b7365">965</text>
+          </g>
+          <path d="M145 126 L198 0" fill="none" stroke="#ffffff" stroke-width="6.5"/>
+          <text x="23" y="45" transform="rotate(-67 176 45)" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="5.5" font-weight="600" letter-spacing="1" fill="#9e8f80">ALANDI RD</text>
+          <path d="M162 106 L236 95" fill="none" stroke="#ffffff" stroke-width="6"/>
+          <g transform="translate(95, 122)">
+            <circle cx="0" cy="0" r="3.2" fill="#cfa855" stroke="#ffffff" stroke-width="1"/>
+            <text x="-6" y="1" text-anchor="end" font-family="Montserrat, sans-serif" font-size="5.5" font-weight="600" letter-spacing="0.4" fill="#7c6662">SHREE GAJANAN</text>
+            <text x="-6" y="7.5" text-anchor="end" font-family="Montserrat, sans-serif" font-size="5.5" font-weight="600" letter-spacing="0.4" fill="#7c6662">MAHARAJ SANSTHAN</text>
+          </g>
+          <g transform="translate(154, 92)">
+            <circle cx="0" cy="0" r="3.2" fill="#cfa855" stroke="#ffffff" stroke-width="1"/>
+            <text x="-6" y="2" text-anchor="end" font-family="Montserrat, sans-serif" font-size="5.5" font-weight="600" letter-spacing="0.4" fill="#7c6662">MIT ALANDI CAMPUS</text>
+          </g>
+          <g transform="translate(145, 126)">
+            <circle cx="0" cy="0" r="3.8" fill="#cfa855" stroke="#ffffff" stroke-width="1.2"/>
+            <text x="-2" y="11" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="5.8" font-weight="700" letter-spacing="0.5" fill="#6e1f2f">DEHU PHATA</text>
+          </g>
+          <g transform="translate(235, 110)">
+            <circle cx="0" cy="0" r="3.5" fill="#6e1f2f" stroke="#ffffff" stroke-width="1.2"/>
+            <text x="6" y="4" text-anchor="start" font-family="Montserrat, sans-serif" font-size="5.3" font-weight="700" letter-spacing="0.4" fill="#6e1f2f">ALANDI PCMC</text>
+            <text x="6" y="10" text-anchor="start" font-family="Montserrat, sans-serif" font-size="5.3" font-weight="700" letter-spacing="0.4" fill="#6e1f2f">BUS STOP</text>
+          </g>
+          <path d="M145 126 L162 106 L232 95" fill="none" stroke="#6e1f2f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" class="route-dash"/>
+          <g transform="translate(232, 95)" class="pin-pulse">
+            <circle cx="0" cy="0" r="9" fill="none" stroke="#6e1f2f" stroke-width="1.1" opacity="0.35"/>
+            <ellipse cx="0" cy="3" rx="6.5" ry="2.5" fill="rgba(110,31,47,0.28)"/>
+            <path d="M0 1 C-9 -10, -14 -17, -14 -23 A14 14 0 1 1 14 -23 C14 -17, 9 -10, 0 1 Z" fill="#6e1f2f" stroke="#f8e7c2" stroke-width="1.4"/>
+            <circle cx="0" cy="-23" r="5" fill="#f8e7c2"/>
+            <circle cx="0" cy="-23" r="2" fill="#6e1f2f"/>
+            <g transform="translate(17, -27)">
+              <rect x="0" y="-7.5" width="96" height="15" rx="4" fill="#6e1f2f" stroke="#f8e7c2" stroke-width="0.6"/>
+              <text x="48" y="2" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="5.6" font-weight="700" letter-spacing="0.5" fill="#f8e7c2">ATITHI BANQUET HALL</text>
+            </g>
+          </g>
+        </svg>
+
+        <div class="absolute top-3.5 right-3.5 bg-white/95 backdrop-blur-xs px-3.5 py-2 rounded-xl shadow-md text-left border border-[#cfa855]/25 group-hover:scale-[1.02] transition-transform">
+          <p id="map-venue-label" data-i18n="venueName" class="font-serif-display font-semibold text-[13px] text-[#6e1f2f] leading-tight">
+            Atithi Banquet Hall
+          </p>
+          <p data-i18n="tapToOpenMaps" class="font-sans-clean text-[9.5px] text-[#7c6662] mt-0.5">
+            Tap to open in Maps
+          </p>
+        </div>
+      </a>
+
+      <h3 id="venue-name-heading" data-i18n="venueName" class="gsap-reveal font-serif-display text-[22px] text-[#6e1f2f] mt-5">
+        Atithi Banquet Hall
+      </h3>
+      <p id="venue-address-text" data-i18n="venueAddress" class="gsap-reveal font-sans-clean text-[11.5px] text-[#7c6662] mt-1 max-w-[310px] leading-relaxed">
+        Indrayani Tower, Near Nagar Parishad, PMT Bus Stop, Devachi, Alandi-412105, Maharashtra
+      </p>
+
+      <div class="gsap-reveal mt-5 flex flex-col items-center gap-3 w-full max-w-[240px]">
+        <a id="directions-btn" href="https://maps.app.goo.gl/BZy5rXUEpRbzrNj5A" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-6 rounded-full bg-[#6e1f2f] hover:bg-[#531320] text-[#f8e7c2] font-sans-clean text-[10px] font-semibold tracking-[0.18em] uppercase flex items-center justify-center gap-2 shadow-md transition-all">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="3 11 22 2 13 21 11 13 3 11"></polygon>
+          </svg>
+          <span data-i18n="getDirections">GET DIRECTIONS</span>
+        </a>
+
+        <button id="copy-address-btn" class="w-full py-2.5 px-6 rounded-full border border-[#6e1f2f]/40 bg-white/75 hover:bg-[#6e1f2f]/10 text-[#6e1f2f] font-sans-clean text-[10px] font-semibold tracking-[0.18em] uppercase transition-all cursor-pointer">
+          <span data-i18n="copyAddress">COPY ADDRESS</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ================= SECTION 7: RSVP & CLOSING BLESSING ================= -->
+    <section class="gsap-section py-12 px-6 pb-20 relative z-10 text-center flex flex-col items-center">
+      <p data-i18n="rsvpEyebrow" class="gsap-reveal font-sans-clean text-[9.5px] font-semibold tracking-[0.26em] text-[#9b7a42] uppercase">
+        KINDLY RESPOND
+      </p>
+      <h2 data-i18n="rsvpHeading" class="gsap-reveal font-serif-display text-[30px] text-[#6e1f2f] mt-1 mb-5">
+        Will You Join Us?
+      </h2>
+
+      <!-- Interactive RSVP Card -->
+      <div class="gsap-reveal glass-luxury w-full max-w-[350px] rounded-[24px] p-6">
+        <form id="rsvp-form" class="space-y-3.5 text-left">
+          <div>
+            <label data-i18n="guestNameLabel" class="block font-sans-clean text-[9.5px] font-semibold tracking-[0.16em] text-[#7c6662] uppercase mb-1">
+              Guest Name
+            </label>
+            <input type="text" id="rsvp-name" required placeholder="Enter your full name" class="w-full px-3.5 py-2.5 rounded-xl bg-[#fbf6f0] border border-[#cfa855]/35 text-[12.5px] text-[#4b111d] focus:outline-none focus:border-[#6e1f2f]" />
+          </div>
+
+          <div>
+            <label data-i18n="guestWhatsappLabel" class="block font-sans-clean text-[9.5px] font-semibold tracking-[0.16em] text-[#7c6662] uppercase mb-1">
+              Guest WhatsApp Number
+            </label>
+            <input type="tel" id="rsvp-whatsapp" placeholder="e.g. 7448121101" class="w-full px-3.5 py-2.5 rounded-xl bg-[#fbf6f0] border border-[#cfa855]/35 text-[12.5px] text-[#4b111d] focus:outline-none focus:border-[#6e1f2f]" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label data-i18n="responseLabel" class="block font-sans-clean text-[9.5px] font-semibold tracking-[0.16em] text-[#7c6662] uppercase mb-1">
+                Response
+              </label>
+              <select id="rsvp-status" class="w-full px-3 py-2.5 rounded-xl bg-[#fbf6f0] border border-[#cfa855]/35 text-[12px] text-[#4b111d] focus:outline-none focus:border-[#6e1f2f]">
+                <option value="attending">Joyfully Accepts</option>
+                <option value="declining">Regretfully Declines</option>
+              </select>
+            </div>
+            <div>
+              <label data-i18n="guestsLabel" class="block font-sans-clean text-[9.5px] font-semibold tracking-[0.16em] text-[#7c6662] uppercase mb-1">
+                Guests
+              </label>
+              <select id="rsvp-guests" class="w-full px-3 py-2.5 rounded-xl bg-[#fbf6f0] border border-[#cfa855]/35 text-[12px] text-[#4b111d] focus:outline-none focus:border-[#6e1f2f]">
+                <option value="1">Sweet Solo✨</option>
+                <option value="2" selected>Love Birds❤️</option>
+                <option value="3">Triple Trouble😜</option>
+                <option value="5">With Family😍</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label data-i18n="blessingsLabel" class="block font-sans-clean text-[9.5px] font-semibold tracking-[0.16em] text-[#7c6662] uppercase mb-1">
+              Blessings for the Couple (Optional)
+            </label>
+            <textarea id="rsvp-note" rows="2" placeholder="Warm wishes for Dipak &amp; Priya..." class="w-full px-3.5 py-2 rounded-xl bg-[#fbf6f0] border border-[#cfa855]/35 text-[12px] text-[#4b111d] focus:outline-none focus:border-[#6e1f2f] resize-none"></textarea>
+          </div>
+
+          <button type="submit" class="w-full mt-2 py-3 rounded-full bg-[#6e1f2f] hover:bg-[#531320] text-[#f8e7c2] font-sans-clean text-[10.5px] font-semibold tracking-[0.2em] uppercase shadow-md transition-all cursor-pointer">
+            <span data-i18n="sendRsvpBtn">SEND RSVP</span>
+          </button>
+        </form>
+
+        <div id="rsvp-confirmation" class="hidden py-4 text-center">
+          <div class="w-12 h-12 rounded-full bg-[#6e1f2f]/10 text-[#6e1f2f] flex items-center justify-center mx-auto mb-3">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+          <h4 data-i18n="thankYouHeading" class="font-serif-display text-xl text-[#6e1f2f]">Thank You!</h4>
+          <p id="rsvp-confirm-text" class="font-sans-clean text-xs text-[#6e5652] mt-1.5 leading-relaxed"></p>
+          <button id="rsvp-reset" data-i18n="updateResponseBtn" class="mt-4 text-[10px] font-semibold tracking-widest uppercase text-[#9b7a42] underline cursor-pointer">
+            Update Response
+          </button>
+        </div>
+      </div>
+
+      <!-- Closing Sign-off -->
+      <div class="gsap-reveal mt-14 flex flex-col items-center">
+        <div class="w-12 h-12 rounded-full border border-[#cfa855]/60 flex items-center justify-center mb-4">
+          <svg class="w-7 h-7 text-[#b88b32]" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+            <path d="M26 16 L32 8 L38 16 Z"/>
+            <path d="M23 23 C14 21, 13 35, 22 36"/>
+            <path d="M41 23 C50 21, 51 35, 42 36"/>
+            <path d="M29 28 C29 36, 28 44, 34 46 C38 47, 40 43, 37 41"/>
+          </svg>
+        </div>
+        <p data-i18n="closingLine" class="font-serif-display italic text-[20px] text-[#6e1f2f]">
+          We can’t wait to celebrate with you
+        </p>
+        <p id="closing-families" data-i18n="closingFamilies" class="font-sans-clean text-[10px] font-semibold tracking-[0.2em] text-[#8c6e6a] uppercase mt-2">
+          With love, The Ghige &amp; Pendu Families
+        </p>
+      </div>
+    </section>
+
+    <!-- ================= FLOATING CONTROLS: MARATHI TRANSLATOR & MUSIC ================= -->
+    <div class="fixed bottom-4 left-1/2 -translate-x-1/2 w-full max-w-[440px] px-4 pointer-events-none z-30 flex justify-between items-center">
+      <button id="lang-toggle-btn" title="Switch language between English and Marathi" class="pointer-events-auto h-10 px-3.5 rounded-full bg-white/95 backdrop-blur-xs border border-[#cfa855]/50 shadow-md flex items-center gap-1.5 text-[#6e1f2f] hover:scale-105 transition-transform cursor-pointer">
+        <svg class="w-3.5 h-3.5 text-[#9b7a42]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="2" y1="12" x2="22" y2="12"></line>
+          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+        </svg>
+        <span id="lang-toggle-label" class="font-sans-clean text-[11px] font-semibold tracking-wide">मराठी</span>
+      </button>
+
+      <button id="music-toggle-btn" title="Toggle wedding instrumental music" class="pointer-events-auto w-11 h-11 rounded-full bg-white/95 backdrop-blur-xs border border-[#cfa855]/45 shadow-md flex items-center justify-center gap-[3px] hover:scale-105 transition-transform cursor-pointer">
+        <span class="eq-bar h-2"></span>
+        <span class="eq-bar h-3.5"></span>
+        <span class="eq-bar h-2.5"></span>
+        <span class="eq-bar h-1.5"></span>
+      </button>
+    </div>
+
+     <!-- Background Song -->
+    <audio id="bg-song-audio" loop preload="auto">
+      <source src="music/wedding-music.mp3" type="audio/mp3" />
+    </audio>
+
+    <!-- ================= CLEAN FOOTER ================= -->
+    <footer class="pt-4 mb-5 pb-20 sm:pb-14 px-4 text-center relative z-10">
+      <div class="inline-flex items-center justify-center px-5 py-2 rounded-full bg-white/85 backdrop-blur-xs border border-[#cfa855]/45 shadow-[0_8px_24px_rgba(110,31,47,0.08)]">
+        <span
+          data-i18n="createdBy"
+          class="font-sans-clean text-[10.5px] font-medium tracking-[0.12em] text-[#6e4b4d] whitespace-nowrap"
+        >
+          Crafted with ❤️ by Dipak Ghige
+        </span>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ================= UPGRADED FULLSCREEN PRE-WEDDING GALLERY LIGHTBOX MODAL ================= -->
+  <div id="gallery-lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#28070e]/92 backdrop-blur-md px-4 py-5">
+    <div class="w-full max-w-[395px] rounded-[28px] bg-[#fffdfb] border border-[#cfa855]/75 p-3.5 shadow-2xl relative text-[#4b111d]">
+      <!-- Close Button -->
+      <button id="close-lightbox-btn" type="button" aria-label="Close gallery" class="absolute -top-3.5 -right-3.5 z-20 w-9 h-9 rounded-full bg-[#6e1f2f] border border-[#cfa855] text-[#f8e7c2] flex items-center justify-center text-sm font-semibold shadow-lg cursor-pointer hover:scale-105 transition-transform">
+        ✕
+      </button>
+
+      <!-- Swipeable Image Container -->
+      <div id="lightbox-swipe-area" class="relative aspect-[4/5] w-full rounded-[20px] overflow-hidden bg-[#1a070b] border border-[#cfa855]/45 select-none">
+        <img id="lightbox-img" src="" alt="Pre-wedding memory" class="w-full h-full object-cover transition-opacity duration-300" />
+
+        <!-- Prev / Next Navigation Arrows -->
+        <button id="lightbox-prev" type="button" aria-label="Previous photo" class="absolute left-2.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 text-[#6e1f2f] border border-[#cfa855]/50 flex items-center justify-center shadow-md cursor-pointer hover:bg-[#6e1f2f] hover:text-[#f8e7c2] transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+
+        <button id="lightbox-next" type="button" aria-label="Next photo" class="absolute right-2.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 text-[#6e1f2f] border border-[#cfa855]/50 flex items-center justify-center shadow-md cursor-pointer hover:bg-[#6e1f2f] hover:text-[#f8e7c2] transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+
+        <!-- Counter Badge -->
+        <span id="lightbox-counter" class="absolute top-3 right-3 px-2.5 py-0.5 rounded-full bg-[#4b111d]/85 text-[#f8e7c2] font-sans-clean text-[9.5px] font-semibold tracking-widest border border-[#cfa855]/45">
+          1 / 6
+        </span>
+      </div>
+
+      <!-- Caption Footer -->
+      <div class="pt-3 pb-1 px-2 text-center">
+        <h3 id="lightbox-title" class="font-serif-display text-[19px] text-[#6e1f2f] leading-snug">
+          Golden Hour Promise
+        </h3>
+        <p id="lightbox-sub" class="font-sans-clean text-[9.5px] font-semibold tracking-[0.22em] text-[#9b7a42] uppercase mt-0.5">
+          Forever Begins Here
+        </p>
+      </div>
+
+      <!-- Interactive Filmstrip Thumbnails -->
+      <div id="lightbox-thumbs" class="mt-2.5 pt-2.5 border-t border-[#cfa855]/30 flex items-center justify-center gap-1.5 overflow-x-auto"></div>
+    </div>
+  </div>
+
+  <!-- ================= TOAST NOTIFICATION ================= -->
+  <div id="toast-msg" class="fixed top-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-[#4b111d] text-[#f8e7c2] font-sans-clean text-xs shadow-xl opacity-0 pointer-events-none transition-opacity duration-300">
+    Copied!
+  </div>
+
+  <!-- ================= RSVP THANKS-GIVING POPUP MODAL ================= -->
+  <div id="rsvp-popup-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#380b14]/65 backdrop-blur-xs px-5">
+    <div class="w-full max-w-[360px] rounded-[24px] bg-[#fffdfb] border border-[#cfa855]/60 p-6 text-center shadow-2xl relative text-[#4b111d]">
+      <button id="close-rsvp-popup" type="button" aria-label="Close popup" class="absolute top-3.5 right-4 w-8 h-8 rounded-full bg-[#fbf6f0] border border-[#cfa855]/35 text-[#6e1f2f] flex items-center justify-center text-sm font-semibold cursor-pointer">
+        ✕
+      </button>
+
+      <div class="w-12 h-12 rounded-full bg-[#6e1f2f]/10 text-[#6e1f2f] flex items-center justify-center mx-auto mb-3">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+      </div>
+
+      <p class="font-sans-clean text-[9px] font-semibold tracking-[0.22em] text-[#9b7a42] uppercase">
+        SHUBH VIVAAH • DIPAK &amp; PRIYA
+      </p>
+      <h3 id="popup-thanks-title" class="font-serif-display text-[25px] text-[#6e1f2f] mt-1">
+        Thank You for Your RSVP!
+      </h3>
+      <p id="popup-thanks-body" class="font-sans-clean text-[11.5px] text-[#5e4a47] mt-2 leading-relaxed"></p>
+
+      <div class="mt-4 p-3.5 rounded-2xl bg-[#fbf6f0] border border-[#cfa855]/35 text-left text-[11px] text-[#4b111d] space-y-1">
+        <p><strong>Date:</strong> Monday, 14 December 2026</p>
+        <p><strong>Muhurat (Pheras):</strong> 12:21 pm (Reception 3:00 pm onwards)</p>
+        <p><strong>Venue:</strong> Atithi Banquet Hall, Indrayani Tower, Near Nagar Parishad, PMT Bus Stop, Devachi, Alandi-412105, Maharashtra</p>
+        <p><strong>Map:</strong> <a href="https://maps.app.goo.gl/BZy5rXUEpRbzrNj5A" target="_blank" rel="noopener noreferrer" class="underline text-[#6e1f2f] font-medium">Open Google Maps</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Clock + Multi-Video Cinema + Swipe Gallery Lightbox Script -->
+  <script>
+    (function () {
+      // 1. Live Current Date & Time (IST)
+      function updateLiveCurrentClock() {
+        const now = new Date();
+        const timeEl = document.getElementById('live-current-time');
+        const dateEl = document.getElementById('live-current-date');
+        if (timeEl) {
+          timeEl.textContent = now.toLocaleTimeString('en-IN', {
+            timeZone: 'Asia/Kolkata',
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hour12: true
+          });
+        }
+        if (dateEl) {
+          dateEl.textContent = now.toLocaleDateString('en-IN', {
+            timeZone: 'Asia/Kolkata',
+            weekday: 'short',
+            day: '2-digit',
+            month: 'short',
+            year: 'numeric'
+          });
+        }
+      }
+      setInterval(updateLiveCurrentClock, 1000);
+      updateLiveCurrentClock();
+
+      // 2. Multi-Video Cinema Reel Switcher + Auto Audio Ducking
+      const videoEl = document.getElementById('invite-video');
+      const videoSrcEl = document.getElementById('invite-video-source');
+      const videoLabelEl = document.getElementById('active-video-label');
+      const videoBadgeEl = document.getElementById('active-video-badge');
+      const videoCaptionEl = document.getElementById('active-video-caption');
+      const videoTabs = Array.from(document.querySelectorAll('.video-tab-btn'));
+      const bgAudio = document.getElementById('bg-song-audio');
+
+      videoTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          videoTabs.forEach((t) => {
+            t.classList.remove('active', 'bg-[#cfa855]', 'text-[#3c0b15]', 'font-bold');
+            t.classList.add('bg-[#3c0b15]/70', 'border', 'border-[#cfa855]/40', 'text-[#f8e7c2]', 'font-semibold');
+          });
+          tab.classList.add('active', 'bg-[#cfa855]', 'text-[#3c0b15]', 'font-bold');
+          tab.classList.remove('bg-[#3c0b15]/70', 'border', 'border-[#cfa855]/40', 'text-[#f8e7c2]', 'font-semibold');
+
+          if (videoEl && videoSrcEl) {
+            videoEl.pause();
+            videoSrcEl.src = tab.dataset.src;
+            videoEl.poster = tab.dataset.poster || 'images/cover.jpg';
+            videoEl.load();
+            videoEl.play().catch(() => {});
+          }
+          if (videoLabelEl) videoLabelEl.textContent = tab.dataset.title;
+          if (videoBadgeEl) videoBadgeEl.textContent = tab.dataset.badge;
+          if (videoCaptionEl) videoCaptionEl.textContent = tab.dataset.caption;
+        });
+      });
+
+      if (videoEl && bgAudio) {
+        videoEl.addEventListener('play', () => {
+          if (!bgAudio.paused) bgAudio.pause();
+        });
+      }
+
+      // 3. Gallery Category Filtering
+      const allCards = Array.from(document.querySelectorAll('.prewed-card'));
+      const filterBtns = Array.from(document.querySelectorAll('.gallery-filter-btn'));
+      let visibleCards = [...allCards];
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.dataset.filter;
+          filterBtns.forEach((b) => {
+            b.classList.remove('active', 'bg-[#6e1f2f]', 'text-[#f8e7c2]');
+            b.classList.add('text-[#6e1f2f]');
+          });
+          btn.classList.add('active', 'bg-[#6e1f2f]', 'text-[#f8e7c2]');
+          btn.classList.remove('text-[#6e1f2f]');
+
+          visibleCards = [];
+          allCards.forEach((card) => {
+            const match = filter === 'all' || card.dataset.category === filter;
+            card.style.display = match ? '' : 'none';
+            if (match) visibleCards.push(card);
+          });
+        });
+      });
+
+
+      function initApp() {
+        startPetalAnimation();
+        init3DTiltEffects();
+        initLenisAndGSAP();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initApp);
+      } else {
+        initApp();
+      }
+
+      // 4. Swipeable Pre-Wedding Gallery Lightbox with Thumbnails
+      const lightbox = document.getElementById('gallery-lightbox');
+      const lbImg = document.getElementById('lightbox-img');
+      const lbTitle = document.getElementById('lightbox-title');
+      const lbSub = document.getElementById('lightbox-sub');
+      const lbCounter = document.getElementById('lightbox-counter');
+      const lbThumbs = document.getElementById('lightbox-thumbs');
+      const swipeArea = document.getElementById('lightbox-swipe-area');
+      const closeBtn = document.getElementById('close-lightbox-btn');
+      const prevBtn = document.getElementById('lightbox-prev');
+      const nextBtn = document.getElementById('lightbox-next');
+      let currentIdx = 0;
+
+      function renderThumbs() {
+        if (!lbThumbs) return;
+        lbThumbs.innerHTML = '';
+        visibleCards.forEach((card, idx) => {
+          const thumb = document.createElement('button');
+          thumb.type = 'button';
+          thumb.className = `w-10 h-12 rounded-lg overflow-hidden border-2 transition-all shrink-0 cursor-pointer ${
+            idx === currentIdx ? 'border-[#6e1f2f] scale-105 shadow-xs' : 'border-transparent opacity-55 hover:opacity-90'
+          }`;
+          thumb.innerHTML = `<img src="${card.dataset.img}" onerror="this.src='save-date.webp';" class="w-full h-full object-cover" />`;
+          thumb.addEventListener('click', () => openLightbox(idx));
+          lbThumbs.appendChild(thumb);
+        });
+      }
+
+      function openLightbox(idx) {
+        if (!visibleCards.length || !lightbox) return;
+        currentIdx = (idx + visibleCards.length) % visibleCards.length;
+        const card = visibleCards[currentIdx];
+        const isMarathi = document.documentElement.lang === 'mr';
+
+        lbImg.src = card.dataset.img || 'save-date.webp';
+        lbImg.onerror = function () { this.src = 'save-date.webp'; };
+        lbTitle.textContent = isMarathi ? (card.dataset.titleMr || card.dataset.titleEn) : card.dataset.titleEn;
+        lbSub.textContent = isMarathi ? (card.dataset.locMr || card.dataset.locEn) : card.dataset.locEn;
+        lbCounter.textContent = `${currentIdx + 1} / ${visibleCards.length}`;
+
+        renderThumbs();
+        lightbox.classList.remove('hidden');
+        lightbox.classList.add('flex');
+      }
+
+      function closeLightbox() {
+        if (!lightbox) return;
+        lightbox.classList.add('hidden');
+        lightbox.classList.remove('flex');
+      }
+
+      allCards.forEach((card) => {
+        card.addEventListener('click', () => {
+          const idx = visibleCards.indexOf(card);
+          openLightbox(idx >= 0 ? idx : 0);
+        });
+      });
+
+      if (closeBtn) closeBtn.addEventListener('click', closeLightbox);
+      if (prevBtn) prevBtn.addEventListener('click', () => openLightbox(currentIdx - 1));
+      if (nextBtn) nextBtn.addEventListener('click', () => openLightbox(currentIdx + 1));
+      if (lightbox) {
+        lightbox.addEventListener('click', (e) => {
+          if (e.target === lightbox) closeLightbox();
+        });
+      }
+
+      // Touch Swipe Support inside Lightbox
+      let touchStartX = 0;
+      if (swipeArea) {
+        swipeArea.addEventListener('touchstart', (e) => {
+          touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+        swipeArea.addEventListener('touchend', (e) => {
+          const diff = e.changedTouches[0].screenX - touchStartX;
+          if (Math.abs(diff) > 40) {
+            openLightbox(diff < 0 ? currentIdx + 1 : currentIdx - 1);
+          }
+        }, { passive: true });
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (!lightbox || lightbox.classList.contains('hidden')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') openLightbox(currentIdx - 1);
+        if (e.key === 'ArrowRight') openLightbox(currentIdx + 1);
+      });
+    })();
+  </script>
+
+
+  <script src="script.js"></script>
+</body>
+</html>
